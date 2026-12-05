@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172D46">
+  <meta name="description" content="Mihwar Islamic School — a fictional brand identity concept designed by ALBANAN AGENCY.">
+  <title>Mihwar Islamic School — Brand Identity Concept</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --navy: #172D46;
+      --green: #285C4D;
+      --gold: #C3A36A;
+      --cream: #F7F4EC;
+      --charcoal: #343D46;
+      --white: #FFFFFF;
+      --muted: #68737B;
+      --line: #E5E5DE;
+      --heading: 'Plus Jakarta Sans', Arial, sans-serif;
+      --body: 'DM Sans', Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cream); color: var(--charcoal); font-family: var(--body); -webkit-font-smoothing: antialiased; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    svg { display: block; }
+    ::selection { background: var(--gold); color: var(--navy); }
+
+    .container { width: min(1240px, calc(100% - 64px)); margin-inline: auto; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 10px; color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    .eyebrow::before { content: ''; width: 19px; height: 1px; background: var(--gold); }
+    .eyebrow.light { color: #D9E6DB; }
+    h1, h2, h3, h4, p { margin-top: 0; }
+    h1, h2, h3, h4 { font-family: var(--heading); }
+    h2 { color: var(--navy); font-size: clamp(30px, 3.6vw, 49px); line-height: 1.14; letter-spacing: -.055em; margin-bottom: 15px; }
+    h3 { letter-spacing: -.035em; }
+    p { line-height: 1.7; }
+    .section { padding: 108px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 28px; margin-bottom: 42px; }
+    .section-head > div { max-width: 690px; }
+    .section-head p { margin: 0; color: var(--muted); max-width: 570px; }
+    .section-index { font: 700 12px var(--heading); color: var(--gold); white-space: nowrap; letter-spacing: .12em; }
+    .card { background: white; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+    .caption { padding: 18px 21px; display: flex; justify-content: space-between; gap: 12px; font-size: 12px; font-weight: 700; color: var(--navy); }
+    .caption span:last-child { font-weight: 500; color: var(--muted); }
+    .fine { font-size: 12px; color: var(--muted); }
+
+    /* Navigation */
+    .site-header { position: sticky; top: 0; z-index: 50; background: rgba(247,244,236,.96); backdrop-filter: blur(16px); border-bottom: 1px solid rgba(23,45,70,.11); }
+    .nav-inner { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .agency { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .agency-mark { width: 31px; height: 31px; display: grid; place-items: center; background: var(--navy); color: var(--cream); font: 800 18px var(--heading); border-radius: 5px; }
+    .agency-name { font: 800 12px var(--heading); letter-spacing: .13em; color: var(--navy); white-space: nowrap; }
+    .agency-name small { display: block; font: 500 9px var(--body); letter-spacing: .18em; margin-top: 3px; color: var(--muted); }
+    .nav-links { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 32px); }
+    .nav-links a { font-size: 12px; color: #51606B; font-weight: 700; transition: color .2s; }
+    .nav-links a:hover { color: var(--green); }
+    .nav-label { font-size: 10px; text-transform: uppercase; letter-spacing: .13em; color: var(--muted); border-left: 1px solid var(--line); padding-left: 21px; white-space: nowrap; }
+    .menu-btn { display: none; border: 0; background: transparent; color: var(--navy); padding: 9px; cursor: pointer; }
+
+    /* Shared identity */
+    .lockup { display: inline-flex; align-items: center; gap: 15px; color: var(--navy); text-align: left; }
+    .lockup-symbol { width: 65px; height: 65px; flex: none; color: currentColor; }
+    .lockup-name { font: 800 26px/.98 var(--heading); letter-spacing: -.07em; }
+    .lockup-descriptor { display: block; margin-top: 7px; font: 700 9px/1.2 var(--body); text-transform: uppercase; letter-spacing: .24em; }
+    .lockup.white { color: var(--white); }
+    .lockup.small { gap: 9px; }
+    .lockup.small .lockup-symbol { width: 38px; height: 38px; }
+    .lockup.small .lockup-name { font-size: 17px; }
+    .lockup.small .lockup-descriptor { font-size: 6px; margin-top: 5px; }
+    .lockup.tiny { gap: 7px; }
+    .lockup.tiny .lockup-symbol { width: 29px; height: 29px; }
+    .lockup.tiny .lockup-name { font-size: 12px; }
+    .lockup.tiny .lockup-descriptor { font-size: 5px; margin-top: 3px; }
+    .mark { width: 100%; height: 100%; color: inherit; }
+
+    /* Hero */
+    .hero { background: var(--navy); color: white; overflow: hidden; position: relative; }
+    .hero::before { content: ''; position: absolute; width: 700px; height: 700px; right: -270px; top: -310px; border: 1px solid rgba(255,255,255,.09); border-radius: 50%; box-shadow: 0 0 0 100px rgba(255,255,255,.022), 0 0 0 200px rgba(255,255,255,.017); }
+    .hero::after { content: ''; position: absolute; width: 50%; height: 1px; left: 50%; bottom: 87px; background: rgba(255,255,255,.11); }
+    .hero-inner { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 54px; min-height: 635px; padding-top: 72px; padding-bottom: 105px; position: relative; z-index: 1; }
+    .hero-copy { max-width: 615px; }
+    .hero h1 { font-size: clamp(47px, 5.4vw, 78px); line-height: 1.06; letter-spacing: -.073em; margin: 29px 0 23px; }
+    .hero h1 em { font-style: normal; color: #D1B480; }
+    .hero-copy > p { color: #CBD3D9; font-size: 16px; max-width: 500px; line-height: 1.8; }
+    .hero-meta { display: flex; gap: 32px; margin-top: 37px; flex-wrap: wrap; }
+    .hero-meta div { border-left: 2px solid var(--gold); padding-left: 14px; }
+    .hero-meta strong { display: block; font-size: 12px; letter-spacing: .025em; margin-bottom: 6px; }
+    .hero-meta span { color: #AAB9C3; font-size: 11px; }
+    .hero-visual { min-width: 0; }
+    .hero-board { border-radius: 7px; aspect-ratio: 1.06; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; background: #F7F4EC; box-shadow: 24px 26px 0 rgba(2,15,28,.22), 0 26px 70px rgba(0,0,0,.18); }
+    .hero-board::before, .hero-board::after { content: ''; position: absolute; width: 77%; height: 77%; border: 1px solid rgba(23,45,70,.08); border-radius: 50%; }
+    .hero-board::after { width: 105%; height: 105%; }
+    .hero-board .lockup { position: relative; z-index: 2; flex-direction: column; text-align: center; gap: 16px; }
+    .hero-board .lockup-symbol { width: 136px; height: 136px; }
+    .hero-board .lockup-name { font-size: clamp(32px, 3.7vw, 51px); }
+    .hero-board .lockup-descriptor { font-size: 12px; letter-spacing: .31em; margin-top: 10px; }
+    .hero-board .corner { position: absolute; font-size: 9px; letter-spacing: .13em; text-transform: uppercase; color: #84908F; }
+    .hero-board .corner.top { top: 25px; left: 27px; }
+    .hero-board .corner.bottom { bottom: 24px; right: 27px; }
+    .hero-footer { position: relative; z-index: 2; min-height: 88px; display: flex; justify-content: space-between; align-items: center; gap: 20px; color: #BCC8D0; font-size: 11px; letter-spacing: .04em; }
+    .hero-footer span:last-child { color: var(--gold); }
+
+    /* Overview */
+    .intro-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 75px; align-items: center; }
+    .intro-grid h2 { max-width: 650px; }
+    .intro-grid p { color: #5C6972; max-width: 635px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 25px; }
+    .pill { border: 1px solid #D6DBD7; color: var(--green); background: white; border-radius: 30px; padding: 8px 13px; font-size: 11px; font-weight: 700; }
+    .overview-panel { background: var(--green); padding: 42px; color: white; border-radius: 8px; position: relative; overflow: hidden; min-height: 305px; display: flex; flex-direction: column; justify-content: space-between; }
+    .overview-panel::after { content: ''; position: absolute; width: 220px; height: 260px; border: 1px solid rgba(255,255,255,.16); border-radius: 110px 110px 0 0; top: -45px; right: -36px; box-shadow: -29px 28px 0 -1px rgba(255,255,255,.045); }
+    .overview-panel svg { width: 63px; height: 63px; color: var(--cream); }
+    .overview-panel blockquote { font: 600 clamp(20px, 2.2vw, 29px)/1.4 var(--heading); letter-spacing: -.045em; margin: 25px 0 19px; position: relative; z-index: 1; }
+    .overview-panel small { color: #C7D8CE; font-size: 11px; letter-spacing: .11em; text-transform: uppercase; }
+
+    /* Logo system */
+    .white-section { background: #fff; }
+    .logo-showcase { display: grid; grid-template-columns: 1.3fr .7fr; gap: 16px; }
+    .logo-field { min-height: 410px; display: grid; place-items: center; padding: 40px; background: var(--cream); position: relative; }
+    .logo-field .lockup { transform: scale(1.37); }
+    .logo-field.dark { background: var(--navy); }
+    .logo-field.dark::after { content: ''; position: absolute; inset: 24px; border: 1px solid rgba(255,255,255,.1); pointer-events: none; }
+    .variations { margin-top: 16px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .variation-art { height: 175px; background: var(--cream); display: grid; place-items: center; padding: 15px; }
+    .variation-art.navy { background: var(--navy); }
+    .variation-art.green { background: var(--green); }
+    .variation-art .lockup-symbol { width: 78px; height: 78px; }
+    .variation-art .lockup.small .lockup-symbol { width: 48px; height: 48px; }
+    .variation-art .lockup.small .lockup-name { font-size: 18px; }
+    .stacked-lockup { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 7px; color: var(--navy); }
+    .stacked-lockup .lockup-symbol { width: 61px; height: 61px; }
+    .stacked-lockup .lockup-name { font: 800 20px var(--heading); letter-spacing: -.07em; }
+    .stacked-lockup .lockup-descriptor { margin: 0; }
+    .concept-strip { display: grid; grid-template-columns: 1.15fr 1fr 1fr; margin-top: 24px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .concept-strip > div { padding: 26px; border-right: 1px solid var(--line); }
+    .concept-strip > div:last-child { border: 0; }
+    .concept-strip h3 { color: var(--navy); font-size: 14px; margin: 0 0 8px; }
+    .concept-strip p { color: var(--muted); font-size: 12px; line-height: 1.7; margin: 0; }
+
+    /* Rules */
+    .rules-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .rules-card { background: white; border: 1px solid var(--line); padding: 30px; border-radius: 8px; }
+    .rules-card h3 { font-size: 16px; color: var(--navy); }
+    .rules-card p { font-size: 12px; color: var(--muted); margin-bottom: 0; }
+    .clear-space { height: 175px; display: grid; place-items: center; background: var(--cream); position: relative; margin-bottom: 20px; }
+    .clear-space .inner { border: 1px dashed var(--gold); padding: 23px; position: relative; }
+    .clear-space .inner::after { content: 'X'; position: absolute; top: -16px; right: -13px; color: var(--green); font: 800 10px var(--heading); background: var(--cream); padding: 4px; }
+    .clear-space .lockup.small .lockup-symbol { width: 44px; height: 44px; }
+    .size-demo { height: 175px; background: var(--cream); display: flex; align-items: center; justify-content: center; gap: 55px; margin-bottom: 20px; }
+    .size-item { display: grid; justify-items: center; gap: 12px; color: var(--navy); }
+    .size-item svg { width: 51px; height: 51px; }
+    .size-item.small-icon svg { width: 24px; height: 24px; }
+    .size-item span { font-size: 10px; color: var(--muted); }
+
+    /* Palette and type */
+    .palette { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr 1fr; gap: 13px; }
+    .swatch { border: 1px solid var(--line); background: white; border-radius: 8px; overflow: hidden; }
+    .swatch-color { height: 165px; padding: 17px; display: flex; align-items: end; }
+    .swatch-color svg { width: 27px; height: 27px; opacity: .8; }
+    .swatch-info { padding: 17px; }
+    .swatch-info strong { display: block; font: 700 13px var(--heading); color: var(--navy); margin-bottom: 6px; }
+    .swatch-info span { display: block; font-size: 11px; color: var(--muted); }
+    .swatch-info code { display: block; font-size: 11px; color: var(--green); margin-top: 13px; }
+    .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .type-panel { background: white; border: 1px solid var(--line); border-radius: 8px; padding: 34px; min-height: 305px; }
+    .type-panel .font-meta { color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .type-panel .sample { font: 700 clamp(38px, 4vw, 58px)/1.15 var(--heading); letter-spacing: -.075em; color: var(--navy); margin: 26px 0; }
+    .type-panel.body-type .sample { font: 400 clamp(24px, 2.7vw, 35px)/1.35 var(--body); letter-spacing: -.035em; }
+    .alphabet { font-size: 13px; color: var(--muted); line-height: 1.8; overflow-wrap: anywhere; }
+    .hierarchy { background: var(--cream); border: 1px solid var(--line); padding: 34px; border-radius: 8px; margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .hierarchy h3 { color: var(--navy); font-size: 14px; margin: 0 0 22px; }
+    .type-line { display: flex; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 1px solid #E4E4DB; }
+    .type-line span { color: var(--muted); font-size: 10px; min-width: 80px; }
+    .type-line strong { color: var(--navy); }
+    .announcement { background: white; padding: 24px; border-left: 3px solid var(--gold); box-shadow: 0 5px 24px rgba(23,45,70,.04); }
+    .announcement small { font-size: 9px; font-weight: 700; letter-spacing: .16em; color: var(--green); text-transform: uppercase; }
+    .announcement h4 { margin: 10px 0; font-size: 19px; color: var(--navy); }
+    .announcement p { font-size: 12px; color: var(--muted); margin: 0; }
+
+    /* Graphic language */
+    .graphics-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 16px; }
+    .graphic-card { background: white; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+    .graphic-art { height: 205px; display: grid; place-items: center; position: relative; overflow: hidden; }
+    .graphic-art.pattern { background: var(--green); }
+    .graphic-art.pattern::before { content: ''; position: absolute; inset: -40px; background-image: radial-gradient(circle at center, transparent 25px, rgba(255,255,255,.16) 26px, rgba(255,255,255,.16) 27px, transparent 28px); background-size: 74px 74px; transform: rotate(-12deg); }
+    .graphic-art.arches { background: var(--cream); display: flex; align-items: end; justify-content: center; gap: 12px; padding: 0 30px; }
+    .graphic-art.arches span { display: block; height: 145px; width: 74px; background: var(--navy); border-radius: 45px 45px 0 0; }
+    .graphic-art.arches span:nth-child(2) { height: 183px; background: var(--green); }
+    .graphic-art.arches span:nth-child(3) { height: 106px; background: var(--gold); }
+    .graphic-art.icons { background: var(--navy); display: flex; gap: 22px; color: white; }
+    .graphic-art.icons svg { width: 39px; height: 39px; stroke-width: 1.5; }
+    .graphic-text { padding: 20px; }
+    .graphic-text h3 { color: var(--navy); font-size: 14px; margin: 0 0 7px; }
+    .graphic-text p { color: var(--muted); font-size: 11px; margin: 0; }
+    .divider-sample { display: flex; align-items: center; gap: 13px; color: var(--green); margin-top: 16px; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; }
+    .divider-sample::before, .divider-sample::after { content: ''; height: 1px; background: #CDD3CB; flex: 1; }
+    .divider-sample::before { max-width: 28px; background: var(--gold); height: 2px; }
+
+    /* Applications */
+    .applications { background: #EDEFEA; }
+    .stationery-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+    .stationery-grid > .card:nth-child(1) { grid-column: span 5; }
+    .stationery-grid > .card:nth-child(2) { grid-column: span 7; }
+    .stationery-grid > .card:nth-child(3), .stationery-grid > .card:nth-child(4), .stationery-grid > .card:nth-child(5) { grid-column: span 4; }
+    .mock-stage { min-height: 310px; padding: 30px; display: grid; place-items: center; background: #E4E8E3; overflow: hidden; }
+    .business-cards { width: 100%; max-width: 405px; position: relative; height: 260px; }
+    .business-card { width: 77%; aspect-ratio: 1.75; border-radius: 5px; box-shadow: 0 12px 25px rgba(25,45,54,.14); position: absolute; padding: 20px; }
+    .business-card.back { right: 0; top: 0; background: var(--navy); display: grid; place-items: center; }
+    .business-card.back svg { width: 65px; height: 65px; color: white; }
+    .business-card.front { bottom: 0; left: 0; background: var(--cream); display: flex; flex-direction: column; justify-content: space-between; }
+    .business-card.front .person { font: 800 14px var(--heading); color: var(--navy); margin: 10px 0 2px; }
+    .business-card.front .role { font-size: 9px; color: var(--green); }
+    .business-card.front .contact { border-top: 1px solid #D9DDD4; padding-top: 8px; font-size: 8px; line-height: 1.8; color: #677374; }
+    .letterhead { width: min(100%, 410px); aspect-ratio: .78; background: white; box-shadow: 0 13px 30px rgba(25,45,54,.13); padding: 26px 32px 20px; display: flex; flex-direction: column; }
+    .letterhead .top { display: flex; justify-content: space-between; align-items: start; border-bottom: 2px solid var(--green); padding-bottom: 14px; }
+    .letterhead .top > span { font-size: 8px; color: var(--muted); text-align: right; line-height: 1.5; }
+    .letterhead .paper-content { padding: 25px 0; flex: 1; }
+    .letterhead .paper-content strong { font: 700 10px var(--heading); color: var(--navy); }
+    .letterhead .paper-content p { font-size: 8px; line-height: 1.9; color: #737E83; margin-top: 12px; }
+    .paper-line { height: 4px; background: #E6EAE7; margin: 10px 0; border-radius: 4px; }
+    .letterhead .foot { border-top: 1px solid var(--line); padding-top: 10px; font-size: 7px; color: var(--muted); display: flex; justify-content: space-between; gap: 12px; }
+    .student-id { width: 215px; height: 285px; border-radius: 9px; overflow: hidden; background: white; box-shadow: 0 15px 25px rgba(25,45,54,.16); text-align: center; }
+    .id-header { height: 92px; background: var(--navy); padding-top: 14px; }
+    .id-header .lockup { color: white; }
+    .id-photo { width: 82px; height: 82px; margin: -21px auto 9px; border: 4px solid white; background: #E6EBE6; border-radius: 5px; display: grid; place-items: center; position: relative; color: #91A29C; }
+    .id-photo svg { width: 40px; height: 40px; }
+    .student-id strong { display: block; font: 800 13px var(--heading); color: var(--navy); }
+    .student-id .id-label { font-size: 9px; color: var(--green); margin: 4px 0 12px; }
+    .id-data { border-top: 1px solid var(--line); padding: 12px 17px; display: flex; justify-content: space-between; text-align: left; font-size: 9px; color: var(--muted); }
+    .id-data b { display: block; color: var(--navy); margin-top: 4px; }
+    .folder { width: 220px; height: 285px; background: var(--navy); padding: 29px 23px; box-shadow: 13px 13px 0 #C8D1CB, 0 18px 28px rgba(25,45,54,.13); display: flex; flex-direction: column; justify-content: space-between; position: relative; overflow: hidden; }
+    .folder::after { content: ''; position: absolute; width: 260px; height: 260px; border: 1px solid rgba(255,255,255,.18); border-radius: 130px 130px 0 0; bottom: -162px; right: -78px; box-shadow: -24px -24px 0 -1px rgba(255,255,255,.045); }
+    .folder .lockup { position: relative; z-index: 1; }
+    .folder-bottom { position: relative; z-index: 1; color: white; }
+    .folder-bottom span { color: var(--gold); font-size: 9px; letter-spacing: .17em; text-transform: uppercase; }
+    .folder-bottom p { margin: 9px 0 0; font: 700 17px var(--heading); letter-spacing: -.04em; }
+    .certificate { width: min(100%, 340px); aspect-ratio: 1.29; background: #FFFDF7; border: 8px solid white; outline: 1px solid #DFD6C3; box-shadow: 0 13px 25px rgba(25,45,54,.11); padding: 17px; text-align: center; }
+    .certificate-inner { height: 100%; border: 1px solid var(--gold); display: flex; flex-direction: column; align-items: center; justify-content: space-around; padding: 9px; }
+    .certificate .lockup-symbol { width: 34px; height: 34px; color: var(--navy); }
+    .certificate small { font-size: 6px; letter-spacing: .18em; color: var(--green); }
+    .certificate h3 { font: 700 17px var(--heading); color: var(--navy); margin: 0; }
+    .certificate p { font-size: 7px; color: var(--muted); margin: 0; }
+    .certificate .student-name { font: 700 14px var(--heading); color: var(--navy); border-bottom: 1px solid var(--gold); min-width: 160px; padding-bottom: 4px; }
+    .certificate .signatures { width: 100%; display: flex; justify-content: space-around; gap: 12px; font-size: 6px; color: var(--muted); }
+    .certificate .signatures span { border-top: 1px solid #AEB7AE; padding-top: 5px; width: 90px; }
+
+    /* Physical */
+    .physical-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .physical-stage { height: 330px; background: #E4E8E3; overflow: hidden; display: grid; place-items: center; position: relative; }
+    .uniform-stage { display: flex; align-items: end; justify-content: center; gap: clamp(8px, 2vw, 25px); padding: 28px 15px 0; background: linear-gradient(135deg,#E8EBE5,#DCE4DF); }
+    .uniform-figure { width: min(44%, 185px); height: 295px; position: relative; display: flex; flex-direction: column; align-items: center; }
+    .figure-head { width: 47px; height: 53px; background: #C8AB8E; border-radius: 45% 45% 46% 46%; position: relative; z-index: 2; }
+    .figure-head::before { content: ''; position: absolute; top: -7px; left: -2px; width: 51px; height: 22px; background: #333936; border-radius: 30px 30px 10px 9px; }
+    .figure-body { width: 143px; height: 155px; background: #F9FAF5; margin-top: -2px; clip-path: polygon(19% 0, 37% 0, 50% 11%, 63% 0, 81% 0, 100% 29%, 85% 39%, 82% 100%, 18% 100%, 15% 39%, 0 29%); position: relative; }
+    .figure-body::before { content: ''; position: absolute; left: 50%; top: 0; width: 16px; height: 73px; transform: translateX(-50%); background: var(--green); clip-path: polygon(0 0,100% 0, 68% 100%, 35% 100%); }
+    .figure-body svg { position: absolute; width: 27px; height: 27px; color: var(--navy); top: 35px; left: 84px; }
+    .figure-bottom { width: 89px; height: 96px; background: var(--navy); }
+    .uniform-figure.staff .figure-body { background: var(--green); }
+    .uniform-figure.staff .figure-body::before { background: var(--cream); }
+    .uniform-figure.staff .figure-body svg { color: white; }
+    .uniform-figure.staff .figure-bottom { background: var(--charcoal); }
+    .figure-tag { position: absolute; bottom: 14px; z-index: 3; font-size: 9px; font-weight: 700; color: var(--navy); background: var(--cream); padding: 5px 10px; border-radius: 3px; white-space: nowrap; }
+    .entrance-stage { background: #DDE6E3; align-items: end; }
+    .building { width: 89%; height: 250px; background: #F2F1EA; box-shadow: 0 6px 25px rgba(23,45,70,.11); position: relative; border-top: 10px solid #D1D5CE; display: flex; flex-direction: column; align-items: center; }
+    .building::before, .building::after { content: ''; position: absolute; top: 104px; width: 46px; height: 83px; background: #AABBB7; border: 8px solid white; }
+    .building::before { left: 21px; }.building::after { right: 21px; }
+    .building-sign { background: var(--navy); width: 78%; height: 68px; margin-top: 16px; display: grid; place-items: center; box-shadow: 0 5px 10px rgba(23,45,70,.12); }
+    .building-sign .lockup.small { color: white; }
+    .building-sign .lockup.small .lockup-symbol { width: 39px; height: 39px; }
+    .building-door { width: 105px; height: 130px; background: #627D7C; margin-top: auto; border: 9px solid #D1D6D0; border-bottom: 0; display: flex; }
+    .building-door::before { content: ''; width: 50%; border-right: 2px solid #D1D6D0; }
+    .reception-stage { background: linear-gradient(#EAECE7 0 71%,#CED4CE 71%); align-items: end; }
+    .reception-wall-logo { position: absolute; top: 42px; left: 50%; transform: translateX(-50%); }
+    .reception-wall-logo .lockup { transform: scale(1.05); }
+    .reception-desk { width: 78%; height: 111px; background: #F8F6EF; border-top: 11px solid #C3A36A; box-shadow: 15px 13px 0 rgba(23,45,70,.12); position: relative; }
+    .reception-desk::before { content: ''; position: absolute; bottom: 20px; left: 10%; width: 80%; height: 2px; background: #DFE2DA; }
+    .reception-desk svg { width: 37px; height: 37px; color: var(--green); position: absolute; left: calc(50% - 18px); top: 28px; }
+    .wayfinding-stage { background: #E7EBE6; padding: 30px; }
+    .wayfinding { width: min(100%, 410px); display: flex; flex-direction: column; gap: 9px; }
+    .wayfinding-top { background: var(--navy); padding: 13px 17px; display: flex; justify-content: space-between; align-items: center; color: white; }
+    .wayfinding-top span { font-size: 9px; color: #D2DCDA; }
+    .wayfinding-row { background: white; padding: 15px 18px; display: flex; justify-content: space-between; align-items: center; font: 700 13px var(--heading); color: var(--navy); border-left: 4px solid var(--gold); }
+    .wayfinding-row small { font: 700 9px var(--body); letter-spacing: .08em; color: var(--green); }
+    .physical-note { font-size: 12px; color: var(--muted); margin: 22px 0 0; }
+
+    /* Social */
+    .social-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .social-art { aspect-ratio: 1; padding: 29px; display: flex; flex-direction: column; position: relative; overflow: hidden; }
+    .social-art .lockup { position: relative; z-index: 2; }
+    .social-art .topline { display: flex; justify-content: space-between; align-items: center; position: relative; z-index: 2; }
+    .social-art .topline > span { font-size: 9px; letter-spacing: .12em; font-weight: 700; }
+    .social-art .social-main { margin-top: auto; position: relative; z-index: 2; }
+    .social-art .social-main > span { text-transform: uppercase; font-size: 10px; letter-spacing: .17em; font-weight: 700; }
+    .social-art h3 { font-size: clamp(23px, 2.35vw, 34px); line-height: 1.12; letter-spacing: -.06em; margin: 13px 0; }
+    .social-art p { font-size: 12px; line-height: 1.55; margin: 0; max-width: 260px; }
+    .social-art .bottomline { margin-top: 28px; padding-top: 12px; border-top: 1px solid currentColor; opacity: .7; font-size: 9px; letter-spacing: .1em; text-transform: uppercase; position: relative; z-index: 2; }
+    .social-art.announcement-art { background: var(--navy); color: white; }
+    .social-art.announcement-art::before { content: ''; position: absolute; width: 210px; height: 265px; border: 1px solid rgba(255,255,255,.12); border-radius: 110px 110px 0 0; right: -54px; top: 80px; }
+    .social-art.admissions-art { background: #E5EDE6; color: var(--navy); }
+    .social-art.admissions-art::before { content: ''; position: absolute; width: 160px; height: 220px; border: 27px solid rgba(40,92,77,.09); border-radius: 110px 110px 0 0; right: -39px; top: 75px; }
+    .social-art.admissions-art .social-main > span { color: var(--green); }
+    .social-art.tip-art { background: var(--green); color: white; }
+    .social-art.tip-art::before { content: ''; position: absolute; width: 250px; height: 250px; right: -110px; top: 34px; border: 1px solid rgba(255,255,255,.2); border-radius: 50%; box-shadow: 0 0 0 37px rgba(255,255,255,.045), 0 0 0 75px rgba(255,255,255,.035); }
+    .social-art.tip-art .social-main > span { color: #DCC697; }
+
+    /* Guidelines */
+    .guidelines { background: var(--navy); color: white; }
+    .guidelines h2 { color: white; }
+    .guidelines .section-head p { color: #BAC9D0; }
+    .guideline-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .guide-card { border: 1px solid rgba(255,255,255,.17); border-radius: 8px; padding: 30px; background: rgba(255,255,255,.035); }
+    .guide-card h3 { font-size: 17px; margin: 0 0 20px; }
+    .guide-card h3 span { color: var(--gold); margin-right: 9px; }
+    .guide-card ul { list-style: none; padding: 0; margin: 0; }
+    .guide-card li { padding: 10px 0 10px 23px; position: relative; color: #D0DBDF; font-size: 12px; line-height: 1.55; border-top: 1px solid rgba(255,255,255,.1); }
+    .guide-card li::before { content: '✓'; color: #B5D4BE; position: absolute; left: 0; font-weight: 700; }
+    .guide-card.dont li::before { content: '×'; color: #DCC09A; font-size: 17px; line-height: 12px; }
+    .footer { background: #112236; color: #B8C5CC; padding: 45px 0; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 25px; align-items: end; }
+    .footer .agency-name { color: white; }
+    .footer p { font-size: 11px; margin: 18px 0 0; max-width: 530px; }
+    .footer-right { font-size: 11px; text-align: right; line-height: 1.8; }
+    .footer-right a { color: #E8D1A7; }
+
+    @media (max-width: 1000px) {
+      .nav-label { display: none; }
+      .hero-inner { gap: 32px; }
+      .hero-board .lockup-symbol { width: 103px; height: 103px; }
+      .hero-board .lockup-name { font-size: 34px; }
+      .hero-board .lockup-descriptor { font-size: 9px; }
+      .logo-field .lockup { transform: scale(1.05); }
+      .variation-art .lockup.small .lockup-name { font-size: 14px; }
+      .variation-art .lockup.small .lockup-symbol { width: 35px; height: 35px; }
+      .graphics-grid { grid-template-columns: repeat(3,1fr); }
+      .stationery-grid > .card:nth-child(1), .stationery-grid > .card:nth-child(2) { grid-column: span 6; }
+      .stationery-grid > .card:nth-child(3), .stationery-grid > .card:nth-child(4), .stationery-grid > .card:nth-child(5) { grid-column: span 4; }
+      .mock-stage { padding: 20px; }
+      .social-art { padding: 20px; }
+    }
+    @media (max-width: 720px) {
+      .container { width: min(100% - 36px, 560px); }
+      .section { padding: 72px 0; }
+      .section-head { margin-bottom: 29px; }
+      .nav-inner { min-height: 65px; }
+      .menu-btn { display: block; }
+      .nav-links { display: none; position: absolute; left: 0; right: 0; top: 65px; background: var(--cream); border-bottom: 1px solid var(--line); padding: 15px 18px 22px; flex-direction: column; align-items: stretch; gap: 0; box-shadow: 0 18px 25px rgba(23,45,70,.09); }
+      .nav-links.open { display: flex; }
+      .nav-links a { padding: 12px; font-size: 13px; }
+      .hero-inner { grid-template-columns: 1fr; padding: 70px 0 55px; min-height: 0; }
+      .hero h1 { font-size: clamp(46px, 10vw, 66px); }
+      .hero-visual { padding: 0 15px 20px 0; }
+      .hero-board { max-width: 480px; margin: auto; }
+      .hero-footer { min-height: 78px; font-size: 10px; }
+      .hero::after { bottom: 78px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 30px; }
+      .overview-panel { min-height: 260px; }
+      .logo-showcase { grid-template-columns: 1fr; }
+      .logo-field { min-height: 290px; }
+      .variations { grid-template-columns: repeat(2,1fr); }
+      .concept-strip { grid-template-columns: 1fr; }
+      .concept-strip > div { border-right: 0; border-bottom: 1px solid var(--line); }
+      .concept-strip > div:last-child { border: 0; }
+      .palette { grid-template-columns: repeat(2,1fr); }
+      .palette .swatch:first-child { grid-column: span 2; }
+      .swatch-color { height: 125px; }
+      .type-grid, .hierarchy, .rules-grid, .physical-grid, .guideline-grid { grid-template-columns: 1fr; }
+      .graphics-grid { grid-template-columns: 1fr 1fr; }
+      .graphics-grid .graphic-card:first-child { grid-column: span 2; }
+      .stationery-grid > .card:nth-child(n) { grid-column: span 6; }
+      .stationery-grid > .card:nth-child(5) { grid-column: span 12; }
+      .social-grid { grid-template-columns: 1fr; max-width: 440px; margin: auto; }
+      .social-art { padding: 28px; }
+      .social-art h3 { font-size: 36px; }
+      .footer-inner { flex-direction: column; align-items: start; }
+      .footer-right { text-align: left; }
+    }
+    @media (max-width: 470px) {
+      .hero-board .lockup-symbol { width: 87px; height: 87px; }
+      .hero-board .lockup-name { font-size: 30px; }
+      .hero-board .lockup-descriptor { font-size: 8px; }
+      .hero-meta { gap: 18px; }
+      .logo-field .lockup { transform: scale(.85); }
+      .variation-art { height: 145px; }
+      .variation-art .lockup.small { transform: scale(.85); }
+      .stationery-grid > .card:nth-child(n) { grid-column: span 12; }
+      .mock-stage { min-height: 305px; }
+      .graphic-art { height: 155px; }
+      .graphic-art.icons { gap: 10px; }
+      .graphic-art.icons svg { width: 26px; }
+      .graphic-art.arches span { width: 43px; }
+      .size-demo { gap: 28px; }
+      .hero-footer { align-items: start; flex-direction: column; justify-content: center; gap: 5px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <!-- Original, single-color-ready Mihwar symbol: architectural arch, M, and open book. -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+    <symbol id="mihwar-mark" viewBox="0 0 100 100">
+      <path d="M12 46V39C12 20 27 9 50 9s38 11 38 30v7" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+      <path d="M20 65V40l30 22 30-22v25" fill="none" stroke="currentColor" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 72c12-3 23-1 30 9 7-10 18-12 30-9M50 62v19" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="person-icon" viewBox="0 0 48 48">
+      <circle cx="24" cy="16" r="8" fill="currentColor"/>
+      <path d="M9 42c0-9 6-15 15-15s15 6 15 15" fill="currentColor"/>
+    </symbol>
+    <symbol id="book-icon" viewBox="0 0 48 48">
+      <path d="M24 38c-5-5-11-6-19-5V10c8-1 14 0 19 5 5-5 11-6 19-5v23c-8-1-14 0-19 5Zm0-23v23" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="pencil-icon" viewBox="0 0 48 48">
+      <path d="m9 33-2 8 8-2L39 15l-6-6L9 33Zm0 0 6 6M29 13l6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="growth-icon" viewBox="0 0 48 48">
+      <path d="M7 38h34M12 32l10-10 7 6 12-16M34 12h7v7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </symbol>
+  </svg>
+
+  <header class="site-header">
+    <nav class="container nav-inner" aria-label="Case study navigation">
+      <a class="agency" href="#top" aria-label="ALBANAN AGENCY, back to top">
+        <span class="agency-mark">A</span>
+        <span class="agency-name">ALBANAN AGENCY<small>BRAND IDENTITY STUDIO</small></span>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#overview">Overview</a>
+        <a href="#logo">Logo system</a>
+        <a href="#visual-system">Visual system</a>
+        <a href="#applications">Applications</a>
+        <a href="#guidelines">Guidelines</a>
+      </div>
+      <span class="nav-label">Project 02 / Case study</span>
+      <button class="menu-btn" id="menuButton" type="button" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="project-title">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow light">Project 02 · Identity case study</span>
+          <h1 id="project-title">A foundation<br>for <em>what’s next.</em></h1>
+          <p>Mihwar Islamic School — a considered identity for a modern school where academic structure and Islamic educational values meet.</p>
+          <div class="hero-meta">
+            <div><strong>MIHWAR ISLAMIC SCHOOL</strong><span>Fictional institution</span></div>
+            <div><strong>LOGO DESIGN &amp; BRANDING</strong><span>Concept brand identity</span></div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-board" aria-label="Primary Mihwar Islamic School logo on a warm cream background">
+            <span class="corner top">Identity / 01</span>
+            <div class="lockup">
+              <svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg>
+              <div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div>
+            </div>
+            <span class="corner bottom">Knowledge · Foundation · Growth</span>
+          </div>
+        </div>
+      </div>
+      <div class="container hero-footer">
+        <span>Concept Brand Identity — Designed by ALBANAN AGENCY</span>
+        <span>Scroll to explore ↓</span>
+      </div>
+    </section>
+
+    <section class="section" id="overview">
+      <div class="container intro-grid">
+        <div>
+          <span class="eyebrow">01 / Brand overview</span>
+          <h2>Built for learning.<br>Grounded in purpose.</h2>
+          <p>Mihwar is imagined as a physical Islamic school for families seeking a welcoming, disciplined environment and a strong academic foundation. Its identity balances educational credibility with a quiet sense of warmth.</p>
+          <p>The result is designed to feel at home on a classroom door, a student uniform, an official document, or a digital announcement—without leaning on familiar religious-logo clichés.</p>
+          <div class="pill-row" aria-label="Brand attributes">
+            <span class="pill">Trustworthy</span><span class="pill">Educational</span><span class="pill">Welcoming</span><span class="pill">Disciplined</span><span class="pill">Modern</span><span class="pill">Respectful</span>
+          </div>
+        </div>
+        <div class="overview-panel">
+          <svg aria-hidden="true"><use href="#mihwar-mark"/></svg>
+          <blockquote>“A clear visual foundation for a place where young minds can grow.”</blockquote>
+          <small>Positioning statement / concept</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white-section" id="logo">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">02 / Logo system</span><h2>One idea. Many expressions.</h2><p>An original geometric mark unites an architectural arch, the letter M, and the pages of an open book in one reproducible form.</p></div>
+          <span class="section-index">IDENTITY / 02</span>
+        </div>
+        <div class="logo-showcase">
+          <div class="card">
+            <div class="logo-field">
+              <div class="lockup" role="img" aria-label="Primary navy logo with Mihwar Islamic School wordmark">
+                <svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg>
+                <div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div>
+              </div>
+            </div>
+            <div class="caption"><span>Primary logo</span><span>Navy on warm cream</span></div>
+          </div>
+          <div class="card">
+            <div class="logo-field dark">
+              <div class="lockup white" role="img" aria-label="Reverse white Mihwar Islamic School logo on navy">
+                <svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg>
+                <div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div>
+              </div>
+            </div>
+            <div class="caption"><span>Reverse logo</span><span>White on deep navy</span></div>
+          </div>
+        </div>
+
+        <div class="variations" aria-label="Logo variations">
+          <div class="card"><div class="variation-art"><svg class="lockup-symbol" style="color:var(--navy)" aria-label="Icon-only Mihwar symbol" role="img"><use href="#mihwar-mark"/></svg></div><div class="caption"><span>Icon only</span><span>Small-scale use</span></div></div>
+          <div class="card"><div class="variation-art"><div class="lockup small"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div></div><div class="caption"><span>Horizontal</span><span>Signage &amp; headers</span></div></div>
+          <div class="card"><div class="variation-art"><div class="stacked-lockup"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div></div><div class="caption"><span>Stacked</span><span>Centered layouts</span></div></div>
+          <div class="card"><div class="variation-art navy"><div class="lockup small white"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div></div><div class="caption"><span>Monochrome</span><span>Single ink / reverse</span></div></div>
+        </div>
+
+        <div class="concept-strip">
+          <div><h3>01 / Architectural arch</h3><p>A restrained arch frames the mark, suggesting a welcoming learning environment and a lasting foundation.</p></div>
+          <div><h3>02 / The letter M</h3><p>Bold, connected strokes create a distinctive initial that reads clearly at distance.</p></div>
+          <div><h3>03 / Open book</h3><p>The lower curve and central spine evoke pages opening toward knowledge and growth.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="logo-rules-title">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">03 / Usage principles</span><h2 id="logo-rules-title">Give the mark room to speak.</h2><p>Simple production rules preserve legibility from embroidery to entrance signage.</p></div>
+          <span class="section-index">IDENTITY / 03</span>
+        </div>
+        <div class="rules-grid">
+          <div class="rules-card">
+            <div class="clear-space"><div class="inner"><div class="lockup small"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div></div></div>
+            <h3>Clear space / X</h3><p>Keep a minimum margin equal to roughly one quarter of the symbol’s height around the complete lockup. No text, trim, or pattern should enter this area.</p>
+          </div>
+          <div class="rules-card">
+            <div class="size-demo">
+              <div class="size-item"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg><span>Icon: ≥ 16 px</span></div>
+              <div class="size-item small-icon"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg><span>Embroidery: test stitch-out</span></div>
+            </div>
+            <h3>Minimum size &amp; reproduction</h3><p>Use the icon alone below 120 px lockup width. Keep small print applications at least 25 mm wide; test embroidery at actual size and avoid adding fine detail.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white-section" id="visual-system">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">04 / Color palette</span><h2>Authority, balance, warmth.</h2><p>A practical five-color palette calibrated for school communications, fabric, interior signage, and screen.</p></div>
+          <span class="section-index">SYSTEM / 04</span>
+        </div>
+        <div class="palette">
+          <div class="swatch"><div class="swatch-color" style="background:#172D46;color:white"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg></div><div class="swatch-info"><strong>Deep Navy</strong><span>Authority · primary</span><code>#172D46</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#285C4D;color:white"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg></div><div class="swatch-info"><strong>Educational Green</strong><span>Identity · support</span><code>#285C4D</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#C3A36A;color:#172D46"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg></div><div class="swatch-info"><strong>Muted Gold</strong><span>Restrained accents</span><code>#C3A36A</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#F7F4EC;color:#172D46"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg></div><div class="swatch-info"><strong>Warm Cream</strong><span>Soft backgrounds</span><code>#F7F4EC</code></div></div>
+          <div class="swatch"><div class="swatch-color" style="background:#343D46;color:white"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg></div><div class="swatch-info"><strong>Charcoal</strong><span>Reading text</span><code>#343D46</code></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="typography-title">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">05 / Typography</span><h2 id="typography-title">Clear at every level.</h2><p>Two approachable sans-serifs keep school materials confident, readable, and easy to maintain.</p></div>
+          <span class="section-index">SYSTEM / 05</span>
+        </div>
+        <div class="type-grid">
+          <div class="type-panel"><span class="font-meta">Heading / Plus Jakarta Sans · 700–800</span><div class="sample">Learning<br>starts here.</div><div class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz&nbsp; 0123456789</div></div>
+          <div class="type-panel body-type"><span class="font-meta">Body / DM Sans · 400–700</span><div class="sample">A strong foundation makes room for every new possibility.</div><div class="alphabet">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz&nbsp; 0123456789</div></div>
+        </div>
+        <div class="hierarchy">
+          <div>
+            <h3>Type hierarchy</h3>
+            <div class="type-line"><span>PRIMARY</span><strong style="font:800 27px var(--heading);letter-spacing:-.06em">School News</strong></div>
+            <div class="type-line"><span>SECONDARY</span><strong style="font:700 18px var(--heading);letter-spacing:-.04em">Important updates</strong></div>
+            <div class="type-line"><span>BODY</span><strong style="font:400 13px var(--body)">Readable, welcoming communication.</strong></div>
+            <div class="type-line"><span>LABEL</span><strong style="font:700 10px var(--body);letter-spacing:.14em">SCHOOL COMMUNICATION</strong></div>
+          </div>
+          <div>
+            <h3>Sample school announcement</h3>
+            <div class="announcement">
+              <small>School notice · [Date]</small>
+              <h4>Family information update</h4>
+              <p>Dear families, please review the latest school information shared through the official communication channel. For questions, contact the school office using the details provided by the institution.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white-section" aria-labelledby="graphics-title">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">06 / Graphic language</span><h2 id="graphics-title">Quiet supporting details.</h2><p>Geometry is used selectively. Architectural forms, simple line icons, and fine rules support the message rather than compete with the logo.</p></div>
+          <span class="section-index">SYSTEM / 06</span>
+        </div>
+        <div class="graphics-grid">
+          <div class="graphic-card"><div class="graphic-art pattern"></div><div class="graphic-text"><h3>Subtle geometric texture</h3><p>Low-contrast, occasional background detail—never a default overlay on every piece.</p></div></div>
+          <div class="graphic-card"><div class="graphic-art arches"><span></span><span></span><span></span></div><div class="graphic-text"><h3>Architectural shapes</h3><p>Simple filled arches can frame content or guide the eye through a layout.</p></div></div>
+          <div class="graphic-card"><div class="graphic-art icons"><svg aria-hidden="true"><use href="#book-icon"/></svg><svg aria-hidden="true"><use href="#pencil-icon"/></svg><svg aria-hidden="true"><use href="#growth-icon"/></svg></div><div class="graphic-text"><h3>Educational iconography</h3><p>Consistent thin-line illustrations with rounded joins and minimal detail.</p></div></div>
+        </div>
+        <div class="divider-sample">Fine rules, generous whitespace, restrained gold accents</div>
+      </div>
+    </section>
+
+    <section class="section applications" id="applications">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">07 / School stationery</span><h2>Designed for everyday use.</h2><p>A coherent family of practical materials, shown with editable placeholders rather than fictional personal details.</p></div>
+          <span class="section-index">APPLICATIONS / 07</span>
+        </div>
+        <div class="stationery-grid">
+          <div class="card">
+            <div class="mock-stage">
+              <div class="business-cards">
+                <div class="business-card back"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg></div>
+                <div class="business-card front">
+                  <div class="lockup tiny"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div>
+                  <div><div class="person">[Name Surname]</div><div class="role">[School Role]</div></div>
+                  <div class="contact">[Phone number] · [School email]<br>[School address]</div>
+                </div>
+              </div>
+            </div>
+            <div class="caption"><span>Business card</span><span>Two-sided identity</span></div>
+          </div>
+          <div class="card">
+            <div class="mock-stage">
+              <div class="letterhead">
+                <div class="top">
+                  <div class="lockup tiny"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div>
+                  <span>[Document date]<br>[Reference number]</span>
+                </div>
+                <div class="paper-content">
+                  <strong>[Document subject]</strong>
+                  <p>Dear [Recipient],<br><br>This is a sample of the official Mihwar Islamic School letterhead. The writing area is intentionally spacious for clear, professional school correspondence.</p>
+                  <div class="paper-line" style="width:95%"></div><div class="paper-line" style="width:87%"></div><div class="paper-line" style="width:63%"></div>
+                  <p>Sincerely,<br>[Authorized name and role]</p>
+                </div>
+                <div class="foot"><span>[School address]</span><span>[Phone] · [Email]</span></div>
+              </div>
+            </div>
+            <div class="caption"><span>Official letterhead</span><span>Clear writing area</span></div>
+          </div>
+          <div class="card">
+            <div class="mock-stage">
+              <div class="student-id">
+                <div class="id-header"><div class="lockup tiny"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div></div>
+                <div class="id-photo" aria-label="Student photograph placeholder"><svg aria-hidden="true"><use href="#person-icon"/></svg></div>
+                <strong>[Student Name]</strong><div class="id-label">STUDENT IDENTIFICATION</div>
+                <div class="id-data"><span>CLASS<b>[Class]</b></span><span>STUDENT ID<b>[ID Number]</b></span></div>
+              </div>
+            </div>
+            <div class="caption"><span>Student ID</span><span>Photo &amp; data placeholders</span></div>
+          </div>
+          <div class="card">
+            <div class="mock-stage">
+              <div class="folder">
+                <div class="lockup small white"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div>
+                <div class="folder-bottom"><span>School documents</span><p>Learning with<br>purpose.</p></div>
+              </div>
+            </div>
+            <div class="caption"><span>School folder</span><span>Minimal front cover</span></div>
+          </div>
+          <div class="card">
+            <div class="mock-stage">
+              <div class="certificate">
+                <div class="certificate-inner">
+                  <svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg>
+                  <small>MIHWAR ISLAMIC SCHOOL</small>
+                  <h3>Certificate</h3>
+                  <p>This certificate is presented to</p>
+                  <div class="student-name">[Student Name]</div>
+                  <p>In recognition of [achievement / participation]</p>
+                  <div class="signatures"><span>[Date]</span><span>[Authorized signature]</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="caption"><span>Certificate</span><span>Formal, adaptable layout</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white-section">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">08 / Physical identity</span><h2>Made to exist in the real world.</h2><p>The same symbol and palette remain recognizable in embroidery-scale applications and across a school building.</p></div>
+          <span class="section-index">APPLICATIONS / 08</span>
+        </div>
+        <div class="physical-grid">
+          <div class="card">
+            <div class="physical-stage uniform-stage">
+              <div class="uniform-figure"><div class="figure-head"></div><div class="figure-body"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg></div><div class="figure-bottom"></div><span class="figure-tag">STUDENT CONCEPT</span></div>
+              <div class="uniform-figure staff"><div class="figure-head"></div><div class="figure-body"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg></div><div class="figure-bottom"></div><span class="figure-tag">STAFF CONCEPT</span></div>
+            </div>
+            <div class="caption"><span>Uniform concepts</span><span>One-color embroidered symbol</span></div>
+          </div>
+          <div class="card">
+            <div class="physical-stage entrance-stage">
+              <div class="building"><div class="building-sign"><div class="lockup small white"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div></div><div class="building-door"></div></div>
+            </div>
+            <div class="caption"><span>School entrance</span><span>High-contrast exterior signage</span></div>
+          </div>
+          <div class="card">
+            <div class="physical-stage reception-stage">
+              <div class="reception-wall-logo"><div class="lockup small"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div></div>
+              <div class="reception-desk"><svg aria-hidden="true"><use href="#mihwar-mark"/></svg></div>
+            </div>
+            <div class="caption"><span>Reception area</span><span>Welcoming interior identity</span></div>
+          </div>
+          <div class="card">
+            <div class="physical-stage wayfinding-stage">
+              <div class="wayfinding">
+                <div class="wayfinding-top"><div class="lockup tiny white"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div><span>WAYFINDING</span></div>
+                <div class="wayfinding-row">Classrooms <small>01–06 &nbsp; →</small></div>
+                <div class="wayfinding-row">School Office <small>→</small></div>
+                <div class="wayfinding-row">Library <small>↑</small></div>
+              </div>
+            </div>
+            <div class="caption"><span>Corridor signage</span><span>Legible directional system</span></div>
+          </div>
+        </div>
+        <p class="physical-note">Illustrative application concepts, not photographs of an existing school. Uniform construction and signage specifications would require production testing.</p>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="social-title">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow">09 / Social media identity</span><h2 id="social-title">A consistent school voice.</h2><p>Three flexible square templates for notices, admission information, and useful learning content. All operational details remain editable placeholders.</p></div>
+          <span class="section-index">DIGITAL / 09</span>
+        </div>
+        <div class="social-grid">
+          <div class="card">
+            <div class="social-art announcement-art">
+              <div class="topline"><div class="lockup tiny white"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div><span>01 / NOTICE</span></div>
+              <div class="social-main"><span>School communication</span><h3>Important<br>school update.</h3><p>[Add announcement details here. Keep information concise and verified.]</p></div>
+              <div class="bottomline">For families · [Date]</div>
+            </div>
+            <div class="caption"><span>Educational announcement</span><span>School notices</span></div>
+          </div>
+          <div class="card">
+            <div class="social-art admissions-art">
+              <div class="topline"><div class="lockup tiny"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div><span>02 / INFO</span></div>
+              <div class="social-main"><span>Admissions information</span><h3>Find your<br>starting point.</h3><p>[Insert verified admission information and contact instructions.]</p></div>
+              <div class="bottomline">Learn more · [Contact channel]</div>
+            </div>
+            <div class="caption"><span>Admission information</span><span>Editable placeholders</span></div>
+          </div>
+          <div class="card">
+            <div class="social-art tip-art">
+              <div class="topline"><div class="lockup tiny white"><svg class="lockup-symbol" aria-hidden="true"><use href="#mihwar-mark"/></svg><div><span class="lockup-name">MIHWAR</span><span class="lockup-descriptor">Islamic School</span></div></div><span>03 / LEARN</span></div>
+              <div class="social-main"><span>Learning tip</span><h3>Small steps.<br>Strong habits.</h3><p>A short daily reading routine can help make learning feel familiar and enjoyable.</p></div>
+              <div class="bottomline">Learn · Practice · Grow</div>
+            </div>
+            <div class="caption"><span>Educational tip</span><span>Helpful learning content</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section guidelines" id="guidelines">
+      <div class="container">
+        <div class="section-head">
+          <div><span class="eyebrow light">10 / Brand guidelines</span><h2>Consistency is the system.</h2><p>These principles bring the logo, colors, typography, graphics, stationery, uniforms, signage, and social templates together.</p></div>
+          <span class="section-index">GUIDELINES / 10</span>
+        </div>
+        <div class="guideline-grid">
+          <div class="guide-card">
+            <h3><span>✓</span> Do</h3>
+            <ul>
+              <li>Use the approved primary, stacked, horizontal, icon-only, or single-color logo as the space requires.</li>
+              <li>Preserve clear space and check contrast, particularly on signage and school uniforms.</li>
+              <li>Use navy and green as anchors, cream for warmth, and gold sparingly.</li>
+              <li>Keep school communication clear, welcoming, and factually verified.</li>
+            </ul>
+          </div>
+          <div class="guide-card dont">
+            <h3><span>×</span> Don’t</h3>
+            <ul>
+              <li>Stretch, rotate, redraw, outline, or add effects to the symbol or wordmark.</li>
+              <li>Place the logo over busy photography or low-contrast patterning.</li>
+              <li>Use decorative geometry on every application or replace the mark with generic religious clipart.</li>
+              <li>Publish unverified admission dates, fees, accreditation, rankings, or student information.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="agency"><span class="agency-mark">A</span><span class="agency-name">ALBANAN AGENCY<small>BRAND IDENTITY STUDIO</small></span></div>
+        <p>Mihwar Islamic School is a fictional institution. This is an independent portfolio concept and does not represent an actual client engagement or an adopted school identity.</p>
+      </div>
+      <div class="footer-right">Mihwar Islamic School — Brand Identity Concept<br><a href="#top">Back to top ↑</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation' : 'Open navigation');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        menuButton.setAttribute('aria-label', 'Open navigation');
+      });
+    });
+  </script>
+</body>
+</html>
